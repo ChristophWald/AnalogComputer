@@ -1,0 +1,39 @@
+![All modules](images/banner.png)
+
+## What is this?
+These are digital models of [analog computer](https://en.wikipedia.org/wiki/Analog_computer) modules.
+
+## How can I use these?
+The modules are a plugin for [VCV Rack](https://vcvrack.com/), which is an open source modular synth with a free version. After installing VCV Rack, choose the correct file in the vcv/dist folder, unpack it, and drop the unpacked AnalogComputer-Folder into the plugins folder of VCV Rack. The modules should appear in the module selection panel after restarting VCV Rack.
+
+## Motivation
+When the first series-produced modular synthesizers were designed in the 1960s, analog computers were used for all kinds of dynamic system modelling — for example in space and aircraft design. The circuits patched on an analog computer behave analogously to the real physical behavior and offered a cheaper alternative to real, material experiments. Robert Moog and Don Buchla both had degrees in physics and were certainly familiar with analog computers. Alan Pearlman, the founder of ARP, ran a successful business producing op-amps — the central electronic building block of analog computers that replaced tubes. Moreover, Buchla designed an integrator for his first modular system, the Buchla 100 — including the 155 Dual Integrator; the Dual Slope Generator of the Serge system is also based on two integrators. In general, analog computers and modular synthesizers share the modular approach, programming by patching, and both produce functions over time as output. However, a comprehensive account of the connections between analog computers and early modular synthesizers has yet to be written.
+
+![patch: sine / mass-spring equation](images/dampened_spring.png)
+
+The image shows the solution of a second-order differential equation — equivalent to a damped spring or pendulum, with a decaying sine wave as its solution. This is also the state-variable topology used in the ARP 1047 filter of the 2500 system.
+
+## Modelling notes
+This set of VCV Rack modules is modelled on the Compumedic 6F13 analog computer trainer built by Compumedic Sciences Inc. for the US Navy around 1970, where the modular approach is especially visible. The modelled modules allow exploring the possibilities of an analog computer and researching the relationship to modular synthesizers through experimentation. It is not necessarily meant for making music, though that is possible too.
+
+<img src="images/full_computer.png" alt="full computer" height="400"> <img src="images/command_center_replacement.png" alt="replacement modules" height="400">
+Left: A typical setup of the CSI 6F13 replicated. Right: Individual modules derived from the control panel for ease of patching.
+
+## Development status
+All modules should be fully functional. Most of the time I chose to replicate the analog behavior where possible — for example, the function generator's waveforms are not perfectly symmetrical due to the implementation. Also, the resistors are not exactly the values written on the panels but those in the schematics. I am aware of the poor design and will fix it. At the moment I am creating a series of patches to explore the possibilities and plan to improve the implementation afterwards.
+
+## To-do
+- create basic patches showing the general usage of an analog computer
+- create patches replicating typical synthesizer modules
+- create patches for typical analog computer applications
+- create patches replicating specific synthesizer modules with kinship to analog computers
+- create some additional modules (variable diode function generator, exp/lin conversion)
+- double-check the modelling of the analog circuits, add more options and features
+- improve the design
+
+## Links
+- [Manual and schematics of the CSI 6F13](https://www.thecomputerchurch.org/cgi-bin/item-report-main2025.cgi?1970&20250401a#docs_avail)
+- Some pictures:
+  - [CSI 6F13 Training Analog Computer — Glenn's Computer Museum](https://www.glennsmuseum.com/items/csi_6f13/)
+  - [Compumedic Sciences Inc. — DVQ old computers](http://www.dvq.com/oldcomp/analog/csi.htm)
+- Bernd Ulmann publishes on analog computers. I read [this book](https://www.degruyterbrill.com/de/document/doi/10.1515/9783110787733/html?srsltid=AY6E960b3_BSWkaMVOQOvM0lj2kalALuZaknOS0NhZA3dEaf2YfdYOQU), an introduction to programming analog computers.
