@@ -7,7 +7,7 @@ These are digital models of [analog computer](https://en.wikipedia.org/wiki/Anal
 The modules are a plugin for [VCV Rack](https://vcvrack.com/), which is an open source modular synth with a free version. After installing VCV Rack, choose the correct file in the vcv/dist folder, unpack it, and drop the unpacked AnalogComputer-Folder into the plugins folder of VCV Rack. The modules should appear in the module selection panel after restarting VCV Rack. Plugins for Mac and Windows are untested.
 
 ## Motivation
-When the first series-produced modular synthesizers were designed in the 1960s, analog computers were used for all kinds of dynamic system modelling — for example in space and aircraft design. The circuits patched on an analog computer behave analogously to the real physics and offered a cheaper alternative to real, material experiments. Robert Moog and Don Buchla, the developers of the most famous analog modular synth systems, both had degrees in physics and were certainly familiar with analog computers. Alan Pearlman, the founder of ARP, ran a successful business producing op-amps — the central electronic building block of analog computers that replaced tubes. Moreover, Buchla designed an integrator for his first modular system, the the 155 Dual Integrator; the Dual Slope Generator of the Serge system is also based on two integrators. In general, analog computers and modular synthesizers share the modular approach, programming by patching, and both produce functions over time as output. However, a comprehensive account of the connections between analog computers and early modular synthesizers has yet to be written.
+When the first series-produced modular synthesizers were designed in the 1960s, analog computers were used for all kinds of dynamic system modelling — for example in space and aircraft design. The circuits patched on an analog computer behave analogously to the real physics and offered a cheaper alternative to real, material experiments. Robert Moog and Don Buchla, the developers of the most famous analog modular synth systems, both had degrees in physics and were certainly familiar with analog computers. Alan Pearlman, the founder of ARP, ran a successful business producing op-amps — the central electronic building block of analog computers that replaced tubes. Moreover, Buchla designed an integrator for his first modular system, the 155 Dual Integrator; the Dual Slope Generator of the Serge system is also based on two integrators. In general, analog computers and modular synthesizers share the modular approach, programming by patching, and both produce functions over time as output. However, a comprehensive account of the connections between analog computers and early modular synthesizers has yet to be written.
 
 <p align="center">
 <img src="images/dampened_spring.png" alt="patch: sine / mass-spring equation" height="285">
@@ -28,13 +28,17 @@ Left: A typical setup of the CSI 6F13 replicated. Right: Individual modules deri
 All modules should be fully functional. Most of the time I chose to replicate the analog behavior where possible — for example, the function generator's waveforms are not perfectly symmetrical due to the implementation. Also, the resistors are not exactly the values written on the panels but those in the schematics. I am aware of the poor visual design and will fix it. At the moment I am creating a series of patches to explore the possibilities and plan to improve the implementation afterwards. Coding was assisted by Mistral Large 4.
 
 ## To-do
-- create basic patches showing the general usage of an analog computer
+- ~~create basic patches showing the general usage of an analog computer~~ [done](patches/0_introducing/introducing.md)
 - create patches replicating typical synthesizer modules
 - create patches for typical analog computer applications
 - create patches replicating specific synthesizer modules with kinship to analog computers
 - create some additional modules (variable diode function generator, exp/lin conversion)
 - double-check the modelling of the analog circuits, add more options and features
 - improve the design
+
+## Known issues
+
+- 
 
 ## Links
 - [Manual and schematics of the CSI 6F13](https://www.thecomputerchurch.org/cgi-bin/item-report-main2025.cgi?1970&20250401a#docs_avail)
