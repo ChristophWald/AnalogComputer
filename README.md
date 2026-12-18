@@ -37,8 +37,7 @@ All modules should be fully functional. Most of the time I chose to replicate th
 - improve the design
 
 ## Known issues
-
-- 
+- op amp module scans every cable of the patch every sample
 
 ## Links
 - [Manual and schematics of the CSI 6F13](https://www.thecomputerchurch.org/cgi-bin/item-report-main2025.cgi?1970&20250401a#docs_avail)
