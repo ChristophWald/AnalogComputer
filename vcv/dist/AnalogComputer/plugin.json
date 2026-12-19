@@ -1,0 +1,149 @@
+{
+  "slug": "AnalogComputer",
+  "name": "Analog Computer",
+  "version": "2.0.0-dev",
+  "license": "MIT",
+  "brand": "AnalogComputer",
+  "author": "wald",
+  "minRackVersion": "2.4.0",
+  "modules": [
+    {
+      "slug": "RepOpSmall",
+      "name": "Repetitive Operation Small",
+      "description": "Analog Computer REPETITIVE OPERATION on a 5 HP panel: the upper row of the full 24 HP RepOp module resorted from left-to-right to top-to-bottom — MODE switch (OPERATE/HOLD/RESET), rep-rate buttons MAN/20/50/100/200 ms and the OSCILLOSCOPE SYNC/SWP jack. Drives the internal mode bus to all integrators and emits the scope sync pulse, same as the full RepOp.",
+      "tags": [
+        "Utility",
+        "Logic"
+      ]
+    },
+    {
+      "slug": "Clock",
+      "name": "Clock",
+      "description": "Analog Computer LOGIC CLOCK as a standalone 5 HP module: UJT oscillator (spec ¶3-9), range toggle .01-.1 s / .1-1 s (10-100 / 1-10 Hz) + fine knob. LOGIC CLOCK OUTPUT jack (6) emits a +10 V pulse each cycle and drives the internal backplane clock tick, so the A/D converter's normalled CLOCK input follows it (Table 2-9 idx 3).",
+      "tags": [
+        "Utility",
+        "Clock generator",
+        "Logic"
+      ]
+    },
+    {
+      "slug": "PotBankAC",
+      "name": "Pot Bank A-C",
+      "description": "Analog Computer POTENTIOMETER bank, left half (module 03): 10-turn 10K coefficient pots A+B, each with 3 jacks (top/bottom = element ends, center = wiper). Buffered divider: wiper = BOT + k*(TOP-BOT); TOP normalled +10 V, BOT normalled 0 V. Bottom strip: the 6 REFERENCE jacks (+10V/0V/-10V paralleled pairs). Split 10 HP version of PotBank.",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "PotBankDF",
+      "name": "Pot Bank D-F",
+      "description": "Analog Computer POTENTIOMETER bank, right half (module 03): 10-turn 10K coefficient pots D+E, each with 3 jacks (top/bottom = element ends, center = wiper). Buffered divider: wiper = BOT + k*(TOP-BOT); TOP normalled +10 V, BOT normalled 0 V. Bottom strip: the 6 REFERENCE jacks (+10V/0V/-10V paralleled pairs). Split 10 HP version of PotBank.",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "Multiplier",
+      "name": "Multiplier",
+      "description": "Analog Computer MULTIPLIER card (module 02): sealed 4-quadrant hybrid (Hybrid Systems #107C), out = X*Y/10, no diodes in signal path, buffer compensation lag (1-pole ~30 kHz), ±10 V clamp + saturation lamp. BALANCE pot = OFFSET. Jacks X=1, OUT=2, Y=3, GND printed.",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "FunctionGen",
+      "name": "Function Generator",
+      "description": "Analog Computer FUNCTION GENERATOR card (module 01): UJT relaxation oscillator modeled as current-charged ramp with peak-point reset. COARSE 0.5-5/5-50/50-500 Hz, FINE, SHAPE saw/square (comparator zero-crossing), AMPLITUDE 0-20 V p-p, single output, ±10 V clamp (saturation lamp removed).",
+      "tags": [
+        "Utility",
+        "Oscillator"
+      ]
+    },
+    {
+      "slug": "Meter",
+      "name": "Voltmeter",
+      "description": "Analog Computer meter section as a standalone card: METER FUNCTION voltage buttons (.15/.5/1.5/5/15 V, no NULL VM/NULL POT), center-zero needle meter with METER +/- jacks (no ground jack), NULL POT 10-turn dial with index window, POLARITY switch (+/- only, no OPEN) and a NULL POT switch for null-voltmeter mode (needle shows diff - nullpot*polarity; null it and read the NULL POT window).",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "Summer",
+      "name": "Summer",
+      "description": "Analog Computer SUMMER card: inverting 9-input op-amp summer (jacks 5-13 via 10K/20K/30K series chains, gains 1/½/⅓, 10K feedback), 3 paralleled outputs, ±10 V diode clamp with overload lamp. VCV adaptations: BALANCE trim is a real ±10 V offset (OFFSET), ground jack omitted.",
+      "tags": [
+        "Utility",
+        "Mixer"
+      ]
+    },
+    {
+      "slug": "SummerIntegrator",
+      "name": "Summer Integrator",
+      "description": "Analog Computer SUMMER/INTEGRATOR card: 8 inputs (J1/2/14/15 via 910K+97.6K (series), J4/5/11/12 via 97.6K), IC jacks J7/J8, cap jacks J9/J10 (right-click to bridge a bottle capacitor, both rings tinted), outputs J13/J16, OPERATE/HOLD/RESET from the RepOp backplane bus, leaky Tustin integrator, ±10 V diode clamp with overload lamp.",
+      "tags": [
+        "Utility",
+        "Mixer"
+      ]
+    },
+    {
+      "slug": "DiffAmp",
+      "name": "Differential Amplifier",
+      "description": "Analog Computer DIFFERENTIAL AMPLIFIER card: Vout = A(V+ - V-) with 1% input ladder (jacks 1-6 inverting: 20K/10K/4.99K/3.01K/1K/direct, jacks 11-17 non-inverting, 100K feedback + 10pF bandwidth limit), outputs J7/J8, saturates at ±15 V rails (no clamp diodes/lamp on this card).",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "SelectorACDE",
+      "name": "Selector A-C / D-E",
+      "description": "Analog Computer COMPONENT SELECTOR on a 10 HP panel (user art ComponentSelector-10HP.svg): two groups of bottle-plug slots in parallel — A-C into the top IN->OUT pair, D-E into the second IN->OUT pair between the C and D rows. Per slot: right-click a jack-pair dot for its own color-dot bottle menu (short/10K/100K/0.01-10uF), latching pushbutton. Fixed internal caps A=1uF, B=10uF (Fig 6-1). Pressed slots' components sit in series IN->OUT (assumed 100K load); none pressed = open (0 V).",
+      "tags": [
+        "Utility"
+      ]
+    },
+    {
+      "slug": "Comparator",
+      "name": "Comparator",
+      "description": "Analog Computer COMPARATOR card: A<B -> +10 V, A>B -> -10 V (A = inverting input), Schmitt hysteresis, saturation lamp. BALANCE trim is a real threshold OFFSET (±10 V).",
+      "tags": [
+        "Utility",
+        "Logic"
+      ]
+    },
+    {
+      "slug": "DAConverter",
+      "name": "D/A Converter",
+      "description": "Analog Computer D/A CONVERTER card: 8 TTL bit inputs -> analog out, BIN (±10 V·N/256) or BCD (±100 mV/count) mode, polarity switch, 8 bit lamps.",
+      "tags": [
+        "Utility",
+        "Logic"
+      ]
+    },
+    {
+      "slug": "ADConverter",
+      "name": "A/D Converter",
+      "description": "Analog Computer A/D CONVERTER card: parallel-feedback servo, 8-bit binary, 39.06 mV/count (10 V/256). Analog INPUT (J2) + POLARITY toggle; CLOCK jack (J8) clocks the up/down counter (normalled to module 07's logic clock on the internal bus); 8 TTL bit outputs (weights 1..128, patch 1:1 into the D/A card) and 8 red count lamps.",
+      "tags": [
+        "Utility",
+        "Logic"
+      ]
+    },
+    {
+      "slug": "OpAmp",
+      "name": "Op Amp",
+      "description": "Analog Computer OPERATIONAL AMPLIFIER card: open-loop op-amp, -IN jacks 1/2/5, +IN jacks 7/8, OUT jack 6, ±15 V rails (no clamp diodes), saturation lamp past ±10 V. Bottle plugs internalized: right-click a -IN jack to choose its series component (short/10K/100K/0.01µF/0.1µF/1µF/10µF, color dot at jack). Patch OUT back into a -IN jack as feedback. BALANCE trim is a real ±10 V OFFSET.",
+      "tags": [
+        "Utility",
+        "Mixer"
+      ]
+    },
+    {
+      "slug": "CommandPanel",
+      "name": "Command Panel",
+      "description": "Analog Computer full command panel as one 60 HP module, like the original machine's bottom row: COMPONENT SELECTOR (slots A-H bottle plugs, POWER, 1 AMP fuse, REFERENCE +10/0/-10V jacks with OVERLOAD lamps) + REPETITIVE OPERATION (MODE, rep-rate MAN/20/50/100/200 ms, LOGIC CLOCK, METER with METER FUNCTION / POLARITY / NULL POT) + POTENTIOMETERS A-F (10-turn coefficient pots). Combines the component-selector, rep-op and pot-bank panel sections.",
+      "tags": [
+        "Utility"
+      ]
+    }
+  ]
+}

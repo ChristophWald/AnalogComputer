@@ -1,10 +1,5 @@
-// Analog Computer "Compumedic" — OPERATIONAL AMPLIFIER card (module 04)
-// Spec: docs/modules/04-op-amp.md
-//
-// Hardware: open-loop op-amp, you patch the feedback yourself. -IN jacks 1,2,5
-// (summing node), +IN jack 7, OUT jack 6; supply jacks 3/4/8/9/10/12, REF and GND
-// printed only (rails internal ±15 V; unconnected input = 0 V, same as REF).
-// This card has NO output clamp diodes (unlike the Summer card): it swings to the
+// Hardware: open-loop op-amp, you patch the feedback yourself. 
+// This card has NO output clamp diodes: it swings to the
 // ±15 V rails, the red lamp only indicates |out| > 10 V (machine unit).
 //
 // VCV adaptations:
@@ -20,6 +15,8 @@
 // A = 1e5, trapezoidal (Tustin) companion model for capacitors. The feedback
 // admittance is solved implicitly (self-consistent Vout), which keeps the loop
 // stable; an explicit one-sample-delay loop with A=1e5 would oscillate.
+// The self-feedback topology (which jacks carry our own OUT) is cached in fbMask
+// and refreshed only on cable-edit events (onPortChange), not scanned per sample.
 
 #include "plugin.hpp"
 
@@ -89,6 +86,15 @@ struct OpAmp : Module {
 	int lastMode = -1;
 	float heldVout = 0.f;	// output frozen while bus mode = HOLD
 
+	// Feedback topology cache: bit j = jack j (0..4, contiguous IN_MINUS+IN_PLUS) is
+	// fed by a cable from our own OUT. Re-scanned only when a cable connect/disconnect
+	// touches one of our ports (onPortChange, fired by the engine on both cable ends,
+	// including during patch load) — the topology only changes at human speed, so
+	// scanning every sample would burn mutex locks + hash lookups for nothing.
+	std::atomic<bool> fbDirty{true};
+	std::atomic<uint8_t> fbMask{0};
+	std::vector<int64_t> cableIdBuf;	// reused scan buffer, no per-scan allocation
+
 	OpAmp() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		// VCV adaptation of the BALANCE trim: real offset applied after the amp core
@@ -106,22 +112,49 @@ struct OpAmp : Module {
 		configLight(OVERLOAD_LIGHT, "Saturation (|out| > 10 V)");
 	}
 
+	void onPortChange(const PortChangeEvent& e) override {
+		// Any cable edit on one of our ports may have created/removed a self-loop.
+		// (A self-loop always toggles one of our input ports: inputs hold <= 1 cable,
+		// so connect/disconnect of OUT->-IN never goes unnoticed.)
+		fbDirty = true;
+	}
+
+	// Rebuilds fbMask from the patch cables. Called from process() only when fbDirty
+	// was set, i.e. once per user cable edit — not per sample.
+	void rescanFeedback() {
+		uint8_t mask = 0;
+		bool anyInput = false;
+		for (int j = 0; j < 5; j++)
+			anyInput |= inputs[j].isConnected();
+		// Early-outs: no cable on our OUT, or nothing patched into any input,
+		// means no self-loop can exist.
+		if (anyInput && outputs[OUT_OUTPUT].isConnected()) {
+			size_t n = APP->engine->getNumCables();
+			cableIdBuf.resize(n);
+			size_t filled = APP->engine->getCableIds(cableIdBuf.data(), n);
+			for (size_t i = 0; i < filled; i++) {
+				engine::Cable* cable = APP->engine->getCable(cableIdBuf[i]);
+				if (!cable) continue;
+				if (cable->inputModule == this && cable->outputModule == this &&
+					cable->outputId == OUT_OUTPUT &&
+					cable->inputId >= IN_MINUS && cable->inputId < INPUTS_LEN)
+					mask |= 1 << cable->inputId;
+			}
+		}
+		fbMask = mask;
+	}
+
 	void process(const ProcessArgs& args) override {
 		float dt = args.sampleTime;
 
 		// Which jacks are fed back from our own OUT jack? (OUT -> cable -> jack)
-		// Jack indices 0..4 are contiguous over IN_MINUS(3) + IN_PLUS(2).
+		// Cached bitmask, refreshed only after a cable edit (see onPortChange).
+		if (fbDirty.exchange(false))
+			rescanFeedback();
+		uint8_t mask = fbMask;
 		bool fb[5] = {};
-		std::vector<int64_t> cableIds = APP->engine->getCableIds();
-		for (int64_t id : cableIds) {
-			engine::Cable* cable = APP->engine->getCable(id);
-			if (!cable) continue;
-			if (cable->inputModule == this && cable->outputModule == this && cable->outputId == OUT_OUTPUT) {
-				for (int j = 0; j < 5; j++)
-					if (cable->inputId == IN_MINUS + j)
-						fb[j] = true;
-			}
-		}
+		for (int j = 0; j < 5; j++)
+			fb[j] = (mask >> j) & 1;
 
 		float offset = params[OFFSET_PARAM].getValue();
 		int busMode = g_bus.mode.load();	// 0=RESET 1=HOLD 2=OPERATE (RepOp 07 backplane)
