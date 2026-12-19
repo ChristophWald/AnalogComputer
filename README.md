@@ -16,7 +16,7 @@ When the first series-produced modular synthesizers were designed in the 1960s, 
 The image shows the solution of a second-order differential equation — equivalent to a damped spring or pendulum, with a decaying sine wave as its solution. This is also the state-variable topology used in the ARP 1047 filter of the 2500 system.
 
 ## Modelling notes
-This set of VCV Rack modules is modelled on the Compumedic 6F13 analog computer trainer built by Compumedic Sciences Inc. for the US Navy around 1970, where the modular approach is especially visible. The modelled modules allow exploring the possibilities of an analog computer and researching the relationship to modular synthesizers through experimentation. It is not necessarily meant for making music, though that is possible too.
+This set of VCV Rack modules is modelled on the Compumedic 6F13 analog computer trainer built by Compumedic Sciences Inc. for the US Navy around 1970, where the modular approach is especially visible. The modelled modules allow exploring the possibilities of an analog computer and researching the relationship to modular synthesizers through experimentation.
 
 <div style="display:flex; gap:10px; align-items:flex-start;">
 <img src="images/full_computer.png" alt="full computer" height="285">
@@ -25,7 +25,7 @@ This set of VCV Rack modules is modelled on the Compumedic 6F13 analog computer 
 Left: A typical setup of the CSI 6F13 replicated. Right: Individual modules derived from the control panel for ease of patching.
 
 ## Development status
-All modules should be fully functional. Most of the time I chose to replicate the analog behavior where possible — for example, the function generator's waveforms are not perfectly symmetrical due to the implementation. Also, the resistors are not exactly the values written on the panels but those in the schematics. I am aware of the poor visual design and will fix it. At the moment I am creating a series of patches to explore the possibilities and plan to improve the implementation afterwards. Coding was assisted by Mistral Large 4.
+All modules should be fully functional. Modelling is right now a mixture of ideal behaviour and some modelling of the analog behaviour - i will sort that out later. I am aware of the poor visual design and will fix it. At the moment I am creating a series of patches to explore the possibilities and plan to improve the implementation afterwards. Coding was assisted by Mistral Large 4.
 
 ## To-do
 - ~~create basic patches showing the general usage of an analog computer~~ [done](patches/0_introducing/introducing.md)
@@ -37,7 +37,8 @@ All modules should be fully functional. Most of the time I chose to replicate th
 - improve the design
 
 ## Known issues
-- op amp module scans every cable of the patch every sample
+- ~~op amp module scans every cable of the patch every sample~~: the op amp module is the only module with feedback patching, where the one-sample-delay of the vcv-rack-cables could blow up the feedback loop. I fixed the checking for feedback cables for the op amp module - it now only checks if a new cable is patched.
+- ~~vcv rack does not load any plugin < 2.0.0~~: I changed version numbering from 0.1.0 to 2.0.0-dev
 
 ## Links
 - [Manual and schematics of the CSI 6F13](https://www.thecomputerchurch.org/cgi-bin/item-report-main2025.cgi?1970&20250401a#docs_avail)
