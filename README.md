@@ -29,12 +29,11 @@ All modules should be fully functional. Modelling is right now a mixture of idea
 
 ## To-do
 - ~~create basic patches showing the general usage of an analog computer~~ [done](patches/0_introducing/introducing.md)
-- create patches replicating typical synthesizer modules
+- ~~create patches replicating typical synthesizer modules~~ [done] (patches/1_synth_patching/synth_patching.md)
 - create patches for typical analog computer applications
-- create patches replicating specific synthesizer modules with kinship to analog computers
-- create some additional modules (variable diode function generator, exp/lin conversion)
 - double-check the modelling of the analog circuits, add more options and features
 - improve the design
+- maybe create some additional modules (variable diode function generator, exp/lin conversion)
 
 ## Known issues
 - ~~op amp module scans every cable of the patch every sample~~: the op amp module is the only module with feedback patching, where the one-sample-delay of the vcv-rack-cables could blow up the feedback loop. I fixed the checking for feedback cables for the op amp module - it now only checks if a new cable is patched.
