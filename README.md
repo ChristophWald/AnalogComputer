@@ -29,7 +29,7 @@ All modules should be fully functional. Modelling is right now a mixture of idea
 
 ## To-do
 - ~~create basic patches showing the general usage of an analog computer~~ [done](patches/0_introducing/introducing.md)
-- ~~create patches replicating typical synthesizer modules~~ [done] (patches/1_synth_patching/synth_patching.md)
+- ~~create patches replicating typical synthesizer modules~~ [done](patches/1_synth_patching/synth_patching.md)
 - create patches for typical analog computer applications
 - double-check the modelling of the analog circuits, add more options and features
 - improve the design
